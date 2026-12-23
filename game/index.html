@@ -1,376 +1,1424 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080b14">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070711">
 <title>ANSHU.exe — Spider-Verse Invasion</title>
+
 <style>
-:root{--red:#ef4444;--cyan:#22d3ee;--green:#84cc16;--ink:#080b14;--panel:#101827;--line:#263449}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at 50% -15%,#3b1020 0,#111827 35%,#05070d 78%);color:#e5edf8;font:15px/1.5 Inter,ui-sans-serif,system-ui,Segoe UI,Arial;min-height:100vh}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:linear-gradient(115deg,transparent 48%,#94a3b8 49%,transparent 50%),linear-gradient(25deg,transparent 48%,#94a3b8 49%,transparent 50%);background-size:180px 180px;mask-image:linear-gradient(to bottom,#000,transparent 80%)}
-.wrap{max-width:1100px;margin:auto;padding:22px}
-header{text-align:center;margin:12px auto 18px}
-.kicker{letter-spacing:.28em;color:#f87171;font-size:11px;font-weight:900}
-h1{font-size:clamp(32px,6vw,62px);line-height:1;margin:10px 0;background:linear-gradient(90deg,#fff,#fca5a5,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 32px #ef444433}
-.sub{color:#a9b8ca;margin:0 auto;max-width:700px}
-.panel{border:1px solid var(--line);background:linear-gradient(145deg,#111827ed,#080d17f2);box-shadow:0 20px 70px #0008;border-radius:18px;overflow:hidden}
-.topbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line);background:#0b1220}
-.brand{font-weight:900;letter-spacing:.12em;color:#fca5a5}
-.hud{display:flex;gap:14px;flex-wrap:wrap;font:700 12px ui-monospace,monospace;color:#cbd5e1}
-.hud b{color:#fff}
-.health{display:inline-flex;gap:3px;vertical-align:middle;margin-left:5px}
-.heart{color:#fb7185}
-canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#080d19;touch-action:none}
-.controls{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;padding:12px;border-top:1px solid var(--line);background:#0b1220}
-button{border:1px solid #475569;background:#172235;color:#f8fafc;border-radius:10px;padding:10px 15px;font-weight:800;cursor:pointer;transition:.15s}
-button:hover{transform:translateY(-1px);border-color:var(--cyan);box-shadow:0 0 18px #22d3ee33}
-button.primary{background:linear-gradient(100deg,#b91c1c,#7f1d1d);border-color:#f87171}
-button:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
-.help{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 16px;color:#94a3b8;font-size:12px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
-.card{padding:16px;border:1px solid var(--line);border-radius:14px;background:#0d1523;min-height:118px}
-.card h3{margin:0 0 7px;font-size:14px;color:#fca5a5;letter-spacing:.08em}
-.card p{margin:0;color:#aebdd0;font-size:13px}
-.card.locked{opacity:.55;filter:saturate(.45)}
-.card.unlocked{border-color:#22d3ee;box-shadow:0 0 24px #22d3ee18}
-.tag{display:inline-block;font-size:10px;letter-spacing:.12em;border:1px solid #475569;padding:3px 7px;border-radius:99px;margin-bottom:8px;color:#cbd5e1}
-.note{color:#94a3b8;font-size:12px;text-align:center;margin:16px 0 4px}
-a{color:#67e8f9}
-@media(max-width:700px){.wrap{padding:12px}.cards{grid-template-columns:1fr}.hud{gap:8px}.help{justify-content:center;text-align:center}}
+:root {
+  --bg: #070711;
+  --panel: rgba(15, 17, 36, .88);
+  --line: rgba(148, 163, 255, .19);
+  --red: #ff3158;
+  --pink: #f472b6;
+  --cyan: #45eaff;
+  --purple: #9b72ff;
+  --green: #a3ff70;
+  --muted: #9ba3bd;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: #f7f7ff;
+  font-family: Inter, system-ui, Arial, sans-serif;
+  background:
+    radial-gradient(ellipse at 15% 10%, #3b123b 0, transparent 35%),
+    radial-gradient(ellipse at 85% 20%, #102d55 0, transparent 35%),
+    linear-gradient(145deg, #070711, #0d0b1c 55%, #080812);
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .16;
+  background-image:
+    linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom, black, transparent 90%);
+}
+
+.wrap {
+  width: min(1180px, 100%);
+  padding: 24px;
+  margin: auto;
+  position: relative;
+}
+
+header {
+  text-align: center;
+  padding: 24px 10px 28px;
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--cyan);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+}
+
+.kicker::before,
+.kicker::after {
+  content: "";
+  width: 25px;
+  height: 1px;
+  background: var(--cyan);
+  box-shadow: 0 0 10px var(--cyan);
+}
+
+h1 {
+  font-size: clamp(48px, 9vw, 88px);
+  line-height: .95;
+  margin: 17px 0 12px;
+  font-weight: 1000;
+  letter-spacing: -.07em;
+  background: linear-gradient(100deg, #fff 10%, #ff5377 43%, #bd8cff 70%, #50eaff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 25px rgba(244, 114, 182, .22));
+}
+
+.subtitle {
+  color: #aeb5d1;
+  max-width: 690px;
+  margin: auto;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.header-tags {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.header-tags span {
+  padding: 6px 11px;
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  color: #d8dcf4;
+  background: rgba(255,255,255,.035);
+  font: 700 10px monospace;
+  letter-spacing: .12em;
+}
+
+.game-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 235px;
+  gap: 15px;
+  align-items: stretch;
+}
+
+.game-panel,
+.side-panel,
+.card {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  box-shadow: 0 18px 65px rgba(0,0,0,.35);
+  backdrop-filter: blur(15px);
+  border-radius: 19px;
+  overflow: hidden;
+}
+
+.game-panel {
+  min-width: 0;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 14px 17px;
+  background: rgba(7, 9, 22, .9);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  color: #ff8ba7;
+  font-weight: 950;
+  font-size: 12px;
+  letter-spacing: .15em;
+}
+
+.live {
+  color: var(--green);
+  font: 800 10px monospace;
+  letter-spacing: .12em;
+}
+
+.live::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 12px var(--green);
+}
+
+.hud {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(65px, 1fr));
+  gap: 8px;
+  padding: 12px;
+  background: rgba(10, 12, 27, .92);
+  border-bottom: 1px solid var(--line);
+}
+
+.hud-box {
+  padding: 8px 9px;
+  border: 1px solid rgba(148,163,255,.12);
+  border-radius: 10px;
+  background: rgba(255,255,255,.025);
+}
+
+.hud-label {
+  display: block;
+  color: #838ca9;
+  font: 800 9px monospace;
+  letter-spacing: .14em;
+  margin-bottom: 4px;
+}
+
+.hud-value {
+  color: white;
+  font: 900 17px monospace;
+}
+
+#score { color: var(--cyan); }
+#level { color: var(--pink); }
+#charge { color: var(--green); font-size: 12px; }
+
+#health {
+  color: #ff527a;
+  letter-spacing: 2px;
+  font-size: 16px;
+}
+
+.canvas-wrap {
+  position: relative;
+  background: #080b19;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #080b19;
+  touch-action: none;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  padding: 15px;
+  border-top: 1px solid var(--line);
+  background: rgba(8, 10, 23, .96);
+}
+
+button {
+  border: 1px solid rgba(148,163,255,.27);
+  background: linear-gradient(145deg, #20223e, #12152a);
+  color: #f5f5ff;
+  border-radius: 10px;
+  padding: 11px 15px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .07em;
+  cursor: pointer;
+  transition: transform .18s, box-shadow .18s, border-color .18s;
+  user-select: none;
+  touch-action: none;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  border-color: var(--cyan);
+  box-shadow: 0 0 20px rgba(69,234,255,.18);
+}
+
+button:active { transform: scale(.96); }
+
+button.primary {
+  color: white;
+  border-color: #ff6688;
+  background: linear-gradient(110deg, #e11d48, #9d174d);
+  box-shadow: 0 0 23px rgba(255,49,88,.2);
+}
+
+button.shoot {
+  border-color: rgba(69,234,255,.55);
+  background: linear-gradient(110deg, #164e63, #312e81);
+}
+
+.help {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 11px 16px;
+  color: #858eaa;
+  font-size: 10px;
+  font-family: monospace;
+  border-top: 1px solid rgba(148,163,255,.1);
+}
+
+.side-panel {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.side-heading {
+  color: var(--cyan);
+  font: 900 10px monospace;
+  letter-spacing: .2em;
+}
+
+.mission-title {
+  font-size: 21px;
+  font-weight: 950;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.mission-copy {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.mission-step {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 11px;
+  color: #c5cbe0;
+}
+
+.step-number {
+  width: 23px;
+  height: 23px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 23px;
+  color: var(--cyan);
+  border: 1px solid rgba(69,234,255,.35);
+  border-radius: 7px;
+  font: 900 10px monospace;
+}
+
+.side-divider {
+  height: 1px;
+  background: var(--line);
+}
+
+.side-stat {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font: 800 10px monospace;
+  color: #8d96b2;
+}
+
+.side-stat b { color: white; }
+
+.progress-track {
+  height: 6px;
+  background: #252741;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--red), var(--purple), var(--cyan));
+  transition: width .25s;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 13px;
+  margin-top: 16px;
+}
+
+.card {
+  min-height: 150px;
+  padding: 17px;
+  transition: .2s;
+}
+
+.card.locked {
+  opacity: .62;
+  filter: saturate(.5);
+}
+
+.card.unlocked {
+  border-color: rgba(69,234,255,.65);
+  box-shadow: 0 0 25px rgba(69,234,255,.1);
+  background: linear-gradient(145deg, rgba(19,43,60,.8), rgba(15,17,36,.9));
+}
+
+.tag {
+  display: inline-block;
+  padding: 5px 8px;
+  margin-bottom: 12px;
+  border: 1px solid rgba(148,163,255,.23);
+  border-radius: 100px;
+  color: #aab3d0;
+  font: 800 9px monospace;
+  letter-spacing: .12em;
+}
+
+.card h3 {
+  color: #ff8ba7;
+  font-size: 13px;
+  letter-spacing: .08em;
+  margin: 0 0 9px;
+}
+
+.card p {
+  color: #aeb6d0;
+  font-size: 11px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.card a {
+  color: var(--cyan);
+  text-decoration: none;
+}
+
+.card a:hover { text-decoration: underline; }
+
+.footer {
+  text-align: center;
+  color: #6e7895;
+  font: 10px monospace;
+  letter-spacing: .12em;
+  padding: 25px 5px 8px;
+}
+
+.footer a {
+  color: var(--cyan);
+  text-decoration: none;
+}
+
+@media(max-width: 850px) {
+  .game-layout { grid-template-columns: 1fr; }
+  .side-panel {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .side-divider { display: none; }
+}
+
+@media(max-width: 600px) {
+  .wrap { padding: 12px; }
+  header { padding: 20px 5px; }
+  .hud { grid-template-columns: repeat(2, 1fr); }
+  .cards { grid-template-columns: 1fr; }
+  .side-panel { grid-template-columns: 1fr; }
+  .controls { gap: 7px; padding: 11px 7px; }
+  button { padding: 10px 11px; font-size: 10px; }
+  .help { justify-content: center; text-align: center; }
+}
 </style>
 </head>
+
 <body>
 <div class="wrap">
+
 <header>
-  <div class="kicker">EARTH-ANSHU // ARCADE BUILD 01</div>
+  <div class="kicker">EARTH-ANSHU // ARCADE BUILD 02</div>
   <h1>ANSHU.exe</h1>
-  <p class="sub">SPIDER-VERSE INVASION — swing into the city, web the bots, collect banana boosts, and face the final boss. Every victory reveals another part of the developer profile.</p>
+  <p class="subtitle">
+    A developer-themed arcade mission. Enter the Spider-Verse,
+    destroy incoming drones, collect energy boosts and defeat the final boss.
+    Every victory unlocks another part of the developer profile.
+  </p>
+  <div class="header-tags">
+    <span>WEB-SLINGER PROTOCOL</span>
+    <span>ARCADE MODE</span>
+    <span>MISSION: SAVE THE CITY</span>
+  </div>
 </header>
 
-<section class="panel" aria-label="Playable game">
+<main class="game-layout">
+
+<section class="game-panel" aria-label="Playable arcade game">
+
   <div class="topbar">
-    <div class="brand">🕸 WEB-SLINGER PROTOCOL</div>
-    <div class="hud">
-      <span>SCORE <b id="score">0000</b></span>
-      <span>LEVEL <b id="level">01</b></span>
-      <span>HEALTH <span class="health" id="health"><span class="heart">♥</span><span class="heart">♥</span><span class="heart">♥</span></span></span>
-      <span>WEB CHARGE <b id="charge">READY</b></span>
+    <div class="brand">✦ ANSHU // COMBAT SYSTEM</div>
+    <div class="live">SYSTEM ONLINE</div>
+  </div>
+
+  <div class="hud">
+    <div class="hud-box">
+      <span class="hud-label">SCORE</span>
+      <span class="hud-value" id="score">0000</span>
+    </div>
+    <div class="hud-box">
+      <span class="hud-label">LEVEL</span>
+      <span class="hud-value" id="level">01</span>
+    </div>
+    <div class="hud-box">
+      <span class="hud-label">HEALTH</span>
+      <span class="hud-value" id="health">♥ ♥ ♥</span>
+    </div>
+    <div class="hud-box">
+      <span class="hud-label">WEB CHARGE</span>
+      <span class="hud-value" id="charge">READY</span>
     </div>
   </div>
-  <canvas id="game" width="960" height="540" aria-label="Arcade game. Move with arrow keys or A and D, shoot with space, and pause with P."></canvas>
+
+  <div class="canvas-wrap">
+    <canvas id="game" width="960" height="540"
+      aria-label="Arcade game. Move with arrow keys or A and D, shoot with space, and pause with P.">
+    </canvas>
+  </div>
+
   <div class="controls">
-    <button id="start" class="primary">▶ START / RESTART</button>
-    <button id="left" aria-label="Move left">◀ LEFT</button>
-    <button id="shoot">🕸 WEB SHOT</button>
-    <button id="right" aria-label="Move right">RIGHT ▶</button>
+    <button id="start" class="primary">▶ START MISSION</button>
+    <button id="left">◀ LEFT</button>
+    <button id="shoot" class="shoot">✦ WEB SHOT</button>
+    <button id="right">RIGHT ▶</button>
     <button id="pause">Ⅱ PAUSE</button>
     <button id="sound">🔊 SOUND ON</button>
   </div>
+
   <div class="help">
-    <span>KEYBOARD: ← → / A D to move · SPACE to shoot · P to pause</span>
-    <span>MOBILE: use the on-screen controls</span>
+    <span>KEYBOARD: ← → / A D MOVE · SPACE SHOOT · P PAUSE</span>
+    <span>MOBILE: USE ON-SCREEN CONTROLS</span>
   </div>
+
 </section>
 
-<div class="cards" id="unlocks" aria-live="polite">
-  <article class="card locked" id="card1"><span class="tag">LOCKED // LEVEL 1</span><h3>🕷 IDENTITY FILE</h3><p>Defeat the first wave to reveal the developer behind the mask.</p></article>
-  <article class="card locked" id="card2"><span class="tag">LOCKED // LEVEL 2</span><h3>⚙️ PROJECT VAULT</h3><p>Clear the second wave to discover the projects and engineering stack.</p></article>
-  <article class="card locked" id="card3"><span class="tag">LOCKED // FINAL BOSS</span><h3>🟢 DOOM DOSSIER</h3><p>Defeat the fortress boss to unlock experience and contact links.</p></article>
+<aside class="side-panel">
+  <div>
+    <div class="side-heading">MISSION BRIEFING</div>
+    <h2 class="mission-title">THE CITY NEEDS A HERO.</h2>
+    <p class="mission-copy">
+      An unknown force has invaded Earth-Anshu. Destroy the drones,
+      collect banana energy and defeat the Doom Overlord.
+    </p>
+  </div>
+
+  <div class="side-divider"></div>
+
+  <div class="side-heading">OBJECTIVES</div>
+
+  <div class="mission-step">
+    <span class="step-number">01</span>
+    <span>Destroy the first drone wave.</span>
+  </div>
+  <div class="mission-step">
+    <span class="step-number">02</span>
+    <span>Collect bonus energy and clear level two.</span>
+  </div>
+  <div class="mission-step">
+    <span class="step-number">03</span>
+    <span>Defeat the final boss and save the city.</span>
+  </div>
+
+  <div class="side-divider"></div>
+
+  <div class="side-heading">MISSION PROGRESS</div>
+  <div class="side-stat">
+    <span>COMPLETION</span>
+    <b id="progressText">0 / 3</b>
+  </div>
+  <div class="progress-track">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <div class="side-divider"></div>
+
+  <div class="side-stat">
+    <span>PLAYER</span>
+    <b>ANSHU</b>
+  </div>
+  <div class="side-stat">
+    <span>DIFFICULTY</span>
+    <b>RISING</b>
+  </div>
+  <div class="side-stat">
+    <span>FINAL BOSS</span>
+    <b>DOOM</b>
+  </div>
+</aside>
+
+</main>
+
+<section class="cards" id="unlocks" aria-live="polite">
+
+  <article class="card locked" id="card1">
+    <span class="tag">LOCKED // LEVEL 1</span>
+    <h3>🕷 IDENTITY FILE</h3>
+    <p>Defeat the first wave to reveal the developer behind the mask.</p>
+  </article>
+
+  <article class="card locked" id="card2">
+    <span class="tag">LOCKED // LEVEL 2</span>
+    <h3>⚙ PROJECT VAULT</h3>
+    <p>Clear the second wave to discover the projects and engineering stack.</p>
+  </article>
+
+  <article class="card locked" id="card3">
+    <span class="tag">LOCKED // FINAL BOSS</span>
+    <h3>🟢 DOOM DOSSIER</h3>
+    <p>Defeat the fortress boss to unlock experience and contact links.</p>
+  </article>
+
+</section>
+
+<div class="footer">
+  BUILT FOR EARTH-ANSHU // <a href="https://github.com/anshu-2007">GITHUB</a>
+  // GAME BUILD 02
 </div>
-<p class="note">Original arcade-inspired artwork drawn in Canvas. No external game assets or libraries required.</p>
+
 </div>
 
 <script>
 (() => {
-const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
-const W=canvas.width,H=canvas.height;
-const $=id=>document.getElementById(id);
-let state='ready',score=0,level=1,lives=3,shots=[],enemies=[],particles=[],bananas=[],boss=null,frame=0,keys={},soundOn=true,audio=null,unlocked=[false,false,false],lastShot=0;
-const player={x:W/2,y:H-78,w:42,h:54,speed:6,inv:0};
-const stars=Array.from({length:95},()=>({x:Math.random()*W,y:Math.random()*H,s:Math.random()*2+.4,v:Math.random()*1.2+.25}));
+"use strict";
 
-function beep(freq=440,dur=.06,type='sine'){
- if(!soundOn)return;
- try{
-  audio=audio||new (window.AudioContext||window.webkitAudioContext)();
-  const o=audio.createOscillator(),g=audio.createGain();
-  o.type=type;o.frequency.value=freq;g.gain.value=.035;
-  o.connect(g);g.connect(audio.destination);o.start();
-  g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+dur);
-  o.stop(audio.currentTime+dur);
- }catch(e){}
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+const W = canvas.width;
+const H = canvas.height;
+const $ = id => document.getElementById(id);
+
+let state = "ready";
+let score = 0;
+let level = 1;
+let lives = 3;
+let shots = [];
+let enemies = [];
+let particles = [];
+let bananas = [];
+let boss = null;
+let frame = 0;
+let keys = {};
+let soundOn = true;
+let audio = null;
+let unlocked = [false, false, false];
+let lastShot = 0;
+
+const player = {
+  x: W / 2,
+  y: H - 78,
+  w: 42,
+  h: 54,
+  speed: 6,
+  inv: 0
+};
+
+const stars = Array.from({ length: 110 }, () => ({
+  x: Math.random() * W,
+  y: Math.random() * H,
+  s: Math.random() * 2 + .4,
+  v: Math.random() * 1.2 + .25
+}));
+
+function beep(freq = 440, dur = .06, type = "sine") {
+  if (!soundOn) return;
+
+  try {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+
+    if (audio.state === "suspended") audio.resume();
+
+    const oscillator = audio.createOscillator();
+    const gain = audio.createGain();
+
+    oscillator.type = type;
+    oscillator.frequency.value = freq;
+    gain.gain.value = .035;
+
+    oscillator.connect(gain);
+    gain.connect(audio.destination);
+
+    oscillator.start();
+    gain.gain.exponentialRampToValueAtTime(
+      .001,
+      audio.currentTime + dur
+    );
+    oscillator.stop(audio.currentTime + dur);
+  } catch (error) {
+    // Audio is optional. The game continues without it.
+  }
 }
 
-function hud(){
- $('score').textContent=String(score).padStart(4,'0');
- $('level').textContent=String(level).padStart(2,'0');
- $('health').innerHTML=Array.from({length:3},(_,i)=>`<span class="heart" style="opacity:${i<lives?1:.18}">♥</span>`).join('');
- $('charge').textContent=frame-lastShot>18?'READY':'RECHARGING';
+function updateHUD() {
+  $("score").textContent = String(score).padStart(4, "0");
+  $("level").textContent = String(level).padStart(2, "0");
+
+  $("health").textContent = Array.from(
+    { length: 3 },
+    (_, i) => i < lives ? "♥" : "♡"
+  ).join(" ");
+
+  $("charge").textContent =
+    frame - lastShot > 18 ? "READY" : "CHARGING";
+
+  const completed = unlocked.filter(Boolean).length;
+  $("progressText").textContent = `${completed} / 3`;
+  $("progressFill").style.width = `${completed / 3 * 100}%`;
 }
 
-function unlock(n){
- if(unlocked[n-1])return;
- unlocked[n-1]=true;
- const c=$('card'+n);
- c.classList.remove('locked');c.classList.add('unlocked');
- const data=[
- ['IDENTITY FILE','ANSHU CHOWDHURY','Computer Science & Engineering student at Chandigarh University. Google Student Ambassador. Focused on AI, full-stack development, Android, and cloud.'],
- ['PROJECT VAULT','FOUR ENGINEERING BUILDS','ConnectX: Kotlin, Jetpack Compose, Node.js, MongoDB, Socket.IO. PromptShield AI: prompt-injection and data-protection research. Dock Management System: dock scheduling. Wrecking Ball: spherical robotics concept.'],
- ['DOOM DOSSIER','EXPERIENCE & CONTACT','Google Student Ambassador; GDG Chandigarh University member; IBM AI intern; Microsoft Azure intern. GitHub: github.com/anshu-2007. LinkedIn: linkedin.com/in/anshu-chowdhury-13686b382']
- ][n-1];
- c.innerHTML=`<span class="tag">UNLOCKED ✓</span><h3>${data[1]}</h3><p><b>${data[0]}</b><br>${data[2]}</p>`;
- beep(660,.15,'triangle');
+function unlock(number) {
+  if (unlocked[number - 1]) return;
+
+  unlocked[number - 1] = true;
+
+  const card = $("card" + number);
+  card.classList.remove("locked");
+  card.classList.add("unlocked");
+
+  const data = [
+    [
+      "IDENTITY FILE",
+      "ANSHU CHOWDHURY",
+      "Computer Science & Engineering student at Chandigarh University. Google Student Ambassador. Focused on AI, full-stack development, Android and cloud."
+    ],
+    [
+      "PROJECT VAULT",
+      "ENGINEERING BUILDS",
+      "ConnectX: Kotlin, Jetpack Compose, Node.js, MongoDB and Socket.IO. PromptShield AI: prompt-injection and data-protection research. Dock Management System: dock scheduling. Wrecking Ball: spherical robotics concept."
+    ],
+    [
+      "DOOM DOSSIER",
+      "EXPERIENCE & CONTACT",
+      "Google Student Ambassador; GDG Chandigarh University member; IBM AI intern; Microsoft Azure intern. GitHub: github.com/anshu-2007. LinkedIn: linkedin.com/in/anshu-chowdhury-13686b382"
+    ]
+  ][number - 1];
+
+  card.innerHTML = `
+    <span class="tag">UNLOCKED ✓</span>
+    <h3>${data[1]}</h3>
+    <p><b>${data[0]}</b><br>${data[2]}</p>
+  `;
+
+  updateHUD();
+  beep(660, .15, "triangle");
 }
 
-function spawnWave(){
- enemies=[];
- const count=level===1?7:level===2?9:0;
- for(let i=0;i<count;i++)
-  enemies.push({x:75+(i%5)*185,y:65+Math.floor(i/5)*85,r:19,hp:level===2?2:1,vx:(Math.random()-.5)*1.8,phase:Math.random()*6,type:'drone'});
- if(level===2){
-  for(let i=0;i<2;i++)bananas.push({x:150+i*620,y:100,vy:1.1,phase:i*3});
- }
+function resetCards() {
+  const defaults = [
+    [
+      "LOCKED // LEVEL 1",
+      "🕷 IDENTITY FILE",
+      "Defeat the first wave to reveal the developer behind the mask."
+    ],
+    [
+      "LOCKED // LEVEL 2",
+      "⚙ PROJECT VAULT",
+      "Clear the second wave to discover the projects and engineering stack."
+    ],
+    [
+      "LOCKED // FINAL BOSS",
+      "🟢 DOOM DOSSIER",
+      "Defeat the fortress boss to unlock experience and contact links."
+    ]
+  ];
+
+  defaults.forEach((item, index) => {
+    const card = $("card" + (index + 1));
+    card.className = "card locked";
+    card.innerHTML = `
+      <span class="tag">${item[0]}</span>
+      <h3>${item[1]}</h3>
+      <p>${item[2]}</p>
+    `;
+  });
+
+  unlocked = [false, false, false];
+  updateHUD();
 }
 
-function start(){
- state='playing';score=0;level=1;lives=3;shots=[];particles=[];bananas=[];boss=null;
- player.x=W/2;player.inv=0;unlocked=[false,false,false];
- for(let i=1;i<=3;i++){
-  const c=$('card'+i);c.className='card locked';
-  c.innerHTML=[
-   ['LOCKED // LEVEL 1','🕷 IDENTITY FILE','Defeat the first wave to reveal the developer behind the mask.'],
-   ['LOCKED // LEVEL 2','⚙️ PROJECT VAULT','Clear the second wave to discover the projects and engineering stack.'],
-   ['LOCKED // FINAL BOSS','🟢 DOOM DOSSIER','Defeat the fortress boss to unlock experience and contact links.']
-  ][i-1].map((x,j)=>j===0?`<span class="tag">${x}</span>`:j===1?`<h3>${x}</h3>`:`<p>${x}</p>`).join('');
- }
- spawnWave();beep(330,.12);hud();
-}
+function spawnWave() {
+  enemies = [];
 
-function shoot(){
- if(state!=='playing'||frame-lastShot<13)return;
- lastShot=frame;shots.push({x:player.x,y:player.y-24,vy:-10,r:7});
- beep(720,.045,'sawtooth');
-}
+  const count = level === 1 ? 7 : level === 2 ? 9 : 0;
 
-function burst(x,y,color='#22d3ee',n=12){
- for(let i=0;i<n;i++){
-  const a=Math.PI*2*i/n,v=Math.random()*4+1;
-  particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:24+Math.random()*15,color});
- }
-}
+  for (let i = 0; i < count; i++) {
+    enemies.push({
+      x: 75 + (i % 5) * 185,
+      y: 65 + Math.floor(i / 5) * 85,
+      r: 19,
+      hp: level === 2 ? 2 : 1,
+      vx: (Math.random() - .5) * 1.8,
+      phase: Math.random() * 6
+    });
+  }
 
-function hit(){
- if(player.inv>0)return;
- lives--;player.inv=85;burst(player.x,player.y,'#fb7185',18);
- beep(110,.2,'square');
- if(lives<=0)state='over';
- hud();
-}
-
-function drawBackground(){
- const g=ctx.createLinearGradient(0,0,0,H);
- g.addColorStop(0,'#0b1020');g.addColorStop(1,'#160d1b');
- ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
- stars.forEach(s=>{
-  s.y+=s.v;if(s.y>H){s.y=0;s.x=Math.random()*W}
-  ctx.fillStyle=`rgba(160,190,230,${.25+s.s*.2})`;
-  ctx.fillRect(s.x,s.y,s.s,s.s);
- });
- ctx.strokeStyle='rgba(148,163,184,.10)';ctx.lineWidth=1;
- for(let x=0;x<W;x+=80){
-  let bh=80+(x*17%160);
-  ctx.fillStyle='#0a1220';ctx.fillRect(x,H-bh,55,bh);
-  for(let yy=H-bh+14;yy<H-10;yy+=22)
-   for(let xx=x+10;xx<x+48;xx+=17){
-    ctx.fillStyle='rgba(239,68,68,.16)';ctx.fillRect(xx,yy,5,8);
-   }
- }
- ctx.strokeStyle='rgba(220,230,255,.10)';
- ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(W/2,H/2);ctx.lineTo(W,0);
- ctx.moveTo(0,H);ctx.lineTo(W/2,H/2);ctx.lineTo(W,H);ctx.stroke();
- ctx.strokeStyle='rgba(239,68,68,.12)';
- for(let r=65;r<380;r+=65){
-  ctx.beginPath();ctx.arc(W/2,0,r,0,Math.PI);ctx.stroke();
- }
-}
-
-function drawHero(){
- ctx.save();ctx.translate(player.x,player.y);
- if(player.inv>0&&Math.floor(frame/5)%2===0)ctx.globalAlpha=.35;
- ctx.shadowColor='#ef4444';ctx.shadowBlur=18;ctx.fillStyle='#b91c1c';
- ctx.beginPath();ctx.moveTo(0,-29);ctx.lineTo(21,-12);ctx.lineTo(16,25);
- ctx.lineTo(0,32);ctx.lineTo(-16,25);ctx.lineTo(-21,-12);ctx.closePath();ctx.fill();
- ctx.shadowBlur=0;ctx.strokeStyle='#111827';ctx.lineWidth=2;ctx.stroke();
- ctx.fillStyle='#e5f3ff';ctx.beginPath();
- ctx.ellipse(-8,-10,7,4,-.35,0,Math.PI*2);
- ctx.ellipse(8,-10,7,4,.35,0,Math.PI*2);ctx.fill();
- ctx.strokeStyle='#fecaca';ctx.lineWidth=1;
- for(let i=-2;i<=2;i++){
-  ctx.beginPath();ctx.moveTo(i*5,-26);ctx.lineTo(i*4,24);ctx.stroke();
- }
- ctx.restore();
-}
-
-function drawDrone(e){
- ctx.save();ctx.translate(e.x,e.y);ctx.shadowColor='#a78bfa';ctx.shadowBlur=15;
- ctx.fillStyle='#6d28d9';ctx.beginPath();ctx.roundRect(-17,-13,34,26,8);ctx.fill();
- ctx.shadowBlur=0;ctx.fillStyle='#fca5a5';ctx.fillRect(-8,-4,5,5);ctx.fillRect(4,-4,5,5);
- ctx.strokeStyle='#c4b5fd';ctx.beginPath();
- ctx.moveTo(-17,0);ctx.lineTo(-25,-9);ctx.moveTo(17,0);ctx.lineTo(25,-9);
- ctx.stroke();ctx.restore();
-}
-
-function drawBanana(b){
- ctx.save();ctx.translate(b.x,b.y);ctx.rotate(Math.sin(frame/12+b.phase)*.25);
- ctx.font='28px sans-serif';ctx.textAlign='center';ctx.fillText('🍌',0,9);ctx.restore();
-}
-
-function drawBoss(){
- if(!boss)return;
- ctx.save();ctx.translate(boss.x,boss.y);ctx.shadowColor='#84cc16';ctx.shadowBlur=28;
- ctx.fillStyle='#365314';ctx.beginPath();ctx.roundRect(-55,-42,110,84,18);ctx.fill();
- ctx.shadowBlur=0;ctx.fillStyle='#a3e635';ctx.beginPath();
- ctx.moveTo(-30,-15);ctx.lineTo(-8,-9);ctx.lineTo(-22,-3);ctx.fill();
- ctx.beginPath();ctx.moveTo(30,-15);ctx.lineTo(8,-9);ctx.lineTo(22,-3);ctx.fill();
- ctx.fillStyle='#d1d5db';ctx.fillRect(-19,13,38,8);
- ctx.strokeStyle='#bef264';ctx.strokeRect(-55,-42,110,84);ctx.restore();
- ctx.fillStyle='#334155';ctx.fillRect(W/2-170,26,340,10);
- ctx.fillStyle='#84cc16';ctx.fillRect(W/2-170,26,340*Math.max(0,boss.hp/boss.max),10);
- ctx.fillStyle='#d9f99d';ctx.font='bold 12px monospace';ctx.textAlign='center';
- ctx.fillText('DOOM OVERLORD // FINAL BOSS',W/2,18);
-}
-
-function overlay(title,lines,cta){
- ctx.fillStyle='rgba(2,6,14,.76)';ctx.fillRect(0,0,W,H);
- ctx.textAlign='center';ctx.shadowColor='#ef4444';ctx.shadowBlur=22;
- ctx.fillStyle='#fff';ctx.font='900 38px system-ui';ctx.fillText(title,W/2,H/2-48);
- ctx.shadowBlur=0;ctx.fillStyle='#cbd5e1';ctx.font='16px system-ui';
- lines.forEach((l,i)=>ctx.fillText(l,W/2,H/2-10+i*26));
- ctx.fillStyle='#67e8f9';ctx.font='bold 14px monospace';
- ctx.fillText(cta,W/2,H/2+85);
-}
-
-function update(){
- frame++;if(state!=='playing')return;
- if(keys.ArrowLeft||keys.a||keys.A)player.x-=player.speed;
- if(keys.ArrowRight||keys.d||keys.D)player.x+=player.speed;
- player.x=Math.max(28,Math.min(W-28,player.x));
- if(player.inv>0)player.inv--;
- shots.forEach(s=>s.y+=s.vy);shots=shots.filter(s=>s.y>-20);
- enemies.forEach(e=>{
-  e.x+=e.vx+Math.sin(frame/30+e.phase)*.8;
-  e.y+=Math.sin(frame/24+e.phase)*.35;
-  if(e.x<30||e.x>W-30)e.vx*=-1;
-  if(e.y>player.y-55&&Math.abs(e.x-player.x)<28)hit();
- });
- for(let i=enemies.length-1;i>=0;i--){
-  const e=enemies[i];
-  for(let j=shots.length-1;j>=0;j--){
-   const s=shots[j];
-   if(Math.hypot(e.x-s.x,e.y-s.y)<e.r+s.r){
-    shots.splice(j,1);e.hp--;burst(s.x,s.y,'#67e8f9',5);
-    if(e.hp<=0){
-     burst(e.x,e.y,'#a78bfa',13);enemies.splice(i,1);
-     score+=100;beep(500,.05);
+  if (level === 2) {
+    for (let i = 0; i < 2; i++) {
+      bananas.push({
+        x: 150 + i * 620,
+        y: 100,
+        vy: 1.1,
+        phase: i * 3
+      });
     }
-    break;
-   }
   }
- }
- bananas.forEach(b=>{
-  b.y+=b.vy;b.x+=Math.sin(frame/22+b.phase)*1.5;
-  if(Math.hypot(b.x-player.x,b.y-player.y)<34){
-   score+=250;b.y=H+100;burst(b.x,b.y,'#facc15',16);beep(880,.1);
+}
+
+function startGame() {
+  state = "playing";
+  score = 0;
+  level = 1;
+  lives = 3;
+  shots = [];
+  particles = [];
+  bananas = [];
+  boss = null;
+  frame = 0;
+  lastShot = 0;
+
+  player.x = W / 2;
+  player.inv = 0;
+
+  resetCards();
+  spawnWave();
+  updateHUD();
+  beep(330, .12);
+}
+
+function shoot() {
+  if (state !== "playing" || frame - lastShot < 13) return;
+
+  lastShot = frame;
+
+  shots.push({
+    x: player.x,
+    y: player.y - 24,
+    vy: -10,
+    r: 7
+  });
+
+  beep(720, .045, "sawtooth");
+}
+
+function burst(x, y, color = "#45eaff", count = 12) {
+  for (let i = 0; i < count; i++) {
+    const angle = Math.PI * 2 * i / count;
+    const velocity = Math.random() * 4 + 1;
+
+    particles.push({
+      x,
+      y,
+      vx: Math.cos(angle) * velocity,
+      vy: Math.sin(angle) * velocity,
+      life: 24 + Math.random() * 15,
+      color
+    });
   }
- });
- bananas=bananas.filter(b=>b.y<H+40);
- if(enemies.length===0&&!boss){
-  if(level===1){unlock(1);level=2;spawnWave()}
-  else if(level===2){unlock(2);level=3;boss={x:W/2,y:110,hp:22,max:22,vx:2.2,shot:0}}
- }
- if(boss){
-  boss.x+=boss.vx;
-  if(boss.x<90||boss.x>W-90)boss.vx*=-1;
-  boss.y=110+Math.sin(frame/45)*22;boss.shot++;
-  if(boss.shot>72){
-   boss.shot=0;
-   particles.push({x:boss.x,y:boss.y+40,vx:(player.x-boss.x)*.012,vy:3.8,life:150,color:'#a3e635',enemyShot:true});
-  }
-  for(let j=shots.length-1;j>=0;j--){
-   let s=shots[j];
-   if(Math.hypot(s.x-boss.x,s.y-boss.y)<54){
-    shots.splice(j,1);boss.hp--;score+=25;burst(s.x,s.y,'#bef264',4);beep(240,.035);
-    if(boss.hp<=0){
-     burst(boss.x,boss.y,'#a3e635',55);boss=null;state='won';unlock(3);
-     score+=1000;beep(880,.3,'triangle');
+}
+
+function hit() {
+  if (player.inv > 0 || state !== "playing") return;
+
+  lives--;
+  player.inv = 85;
+
+  burst(player.x, player.y, "#ff527a", 18);
+  beep(110, .2, "square");
+
+  if (lives <= 0) state = "over";
+
+  updateHUD();
+}
+
+function drawBackground() {
+  const gradient = ctx.createLinearGradient(0, 0, 0, H);
+  gradient.addColorStop(0, "#10142b");
+  gradient.addColorStop(.55, "#111024");
+  gradient.addColorStop(1, "#1b0d22");
+
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, W, H);
+
+  stars.forEach(star => {
+    star.y += star.v;
+
+    if (star.y > H) {
+      star.y = 0;
+      star.x = Math.random() * W;
     }
-   }
+
+    ctx.fillStyle = `rgba(180,205,255,${.25 + star.s * .2})`;
+    ctx.fillRect(star.x, star.y, star.s, star.s);
+  });
+
+  // City skyline
+  for (let x = 0; x < W; x += 80) {
+    const buildingHeight = 80 + (x * 17 % 160);
+
+    ctx.fillStyle = "#0a1020";
+    ctx.fillRect(x, H - buildingHeight, 55, buildingHeight);
+
+    for (let y = H - buildingHeight + 14; y < H - 10; y += 22) {
+      for (let xx = x + 10; xx < x + 48; xx += 17) {
+        ctx.fillStyle = "rgba(255,70,120,.24)";
+        ctx.fillRect(xx, y, 5, 8);
+      }
+    }
   }
- }
- particles.forEach(p=>{
-  if(p.enemyShot){
-   p.x+=p.vx;p.y+=p.vy;
-   if(Math.hypot(p.x-player.x,p.y-player.y)<17){p.life=0;hit()}
-  }else{
-   p.x+=p.vx;p.y+=p.vy;p.vx*=.97;p.vy*=.97;
+
+  // Neon perspective lines
+  ctx.strokeStyle = "rgba(100,180,255,.12)";
+  ctx.lineWidth = 1;
+
+  for (let x = 0; x <= W; x += 80) {
+    ctx.beginPath();
+    ctx.moveTo(W / 2, H * .48);
+    ctx.lineTo(x, H);
+    ctx.stroke();
   }
-  p.life--;
- });
- particles=particles.filter(p=>p.life>0);hud();
+
+  for (let y = 330; y < H; y += 35) {
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(W, y);
+    ctx.stroke();
+  }
+
+  // Decorative portal
+  ctx.strokeStyle = "rgba(244,114,182,.13)";
+
+  for (let radius = 65; radius < 380; radius += 65) {
+    ctx.beginPath();
+    ctx.arc(W / 2, 0, radius, 0, Math.PI);
+    ctx.stroke();
+  }
 }
 
-function render(){
- drawBackground();bananas.forEach(drawBanana);enemies.forEach(drawDrone);drawBoss();
- shots.forEach(s=>{
-  ctx.save();ctx.shadowColor='#67e8f9';ctx.shadowBlur=16;
-  ctx.strokeStyle='#a5f3fc';ctx.lineWidth=4;ctx.beginPath();
-  ctx.moveTo(s.x,s.y+12);ctx.lineTo(s.x,s.y-10);ctx.stroke();ctx.restore();
- });
- particles.forEach(p=>{
-  ctx.globalAlpha=Math.max(0,p.life/30);ctx.fillStyle=p.color;
-  ctx.beginPath();ctx.arc(p.x,p.y,p.enemyShot?5:3,0,Math.PI*2);ctx.fill();
-  ctx.globalAlpha=1;
- });
- drawHero();
- if(state==='ready')overlay('SPIDER-VERSE INVASION',['The city is under attack.','Web the drones. Collect bananas. Defeat Doom.'],'PRESS START / RESTART TO PLAY');
- if(state==='paused)overlay('GAME PAUSED',['Take a breath, hero.'],'PRESS P OR PAUSE TO RESUME');
- if(state==='over')overlay('MISSION FAILED',[`Final score: ${score}`,'The city needs another attempt.'],'PRESS START / RESTART TO TRY AGAIN');
- if(state==='won')overlay('CITY SAVED!',[`Final score: ${score}`,'All three developer files have been unlocked.'],'YOU ARE THE HERO OF EARTH-ANSHU');
+function drawHero() {
+  ctx.save();
+  ctx.translate(player.x, player.y);
+
+  if (player.inv > 0 && Math.floor(frame / 5) % 2 === 0) {
+    ctx.globalAlpha = .35;
+  }
+
+  // Energy glow
+  ctx.shadowColor = "#ff3158";
+  ctx.shadowBlur = 24;
+
+  // Original masked-hero silhouette
+  ctx.fillStyle = "#c51d48";
+  ctx.beginPath();
+  ctx.moveTo(0, -29);
+  ctx.lineTo(21, -12);
+  ctx.lineTo(16, 25);
+  ctx.lineTo(0, 32);
+  ctx.lineTo(-16, 25);
+  ctx.lineTo(-21, -12);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.shadowBlur = 0;
+  ctx.strokeStyle = "#090d1b";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // Eyes
+  ctx.fillStyle = "#e5f3ff";
+  ctx.beginPath();
+  ctx.ellipse(-8, -10, 7, 4, -.35, 0, Math.PI * 2);
+  ctx.ellipse(8, -10, 7, 4, .35, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Suit web lines
+  ctx.strokeStyle = "#ffb3c5";
+  ctx.lineWidth = 1;
+
+  for (let i = -2; i <= 2; i++) {
+    ctx.beginPath();
+    ctx.moveTo(i * 5, -26);
+    ctx.lineTo(i * 4, 24);
+    ctx.stroke();
+  }
+
+  ctx.restore();
 }
 
-function loop(){update();render();requestAnimationFrame(loop)}
-$('start').addEventListener('click',start);
-$('pause').addEventListener('click',()=>{
- if(state==='playing')state='paused';
- else if(state==='paused')state='playing';
-});
-$('shoot').addEventListener('click',shoot);
-$('sound').addEventListener('click',()=>{
- soundOn=!soundOn;$('sound').textContent=soundOn?'🔊 SOUND ON':'🔇 SOUND OFF';
-});
-document.addEventListener('keydown',e=>{
- keys[e.key]=true;
- if(e.code==='Space'){e.preventDefault();shoot()}
- if(e.key.toLowerCase()==='p'){
-  if(state==='playing')state='paused';
-  else if(state==='paused')state='playing';
- }
-});
-document.addEventListener('keyup',e=>keys[e.key]=false);
-function hold(id,key){
- const b=$(id);
- b.addEventListener('pointerdown',e=>{e.preventDefault();keys[key]=true});
- ['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>keys[key]=false));
+function drawDrone(enemy) {
+  ctx.save();
+  ctx.translate(enemy.x, enemy.y);
+
+  ctx.shadowColor = "#9b72ff";
+  ctx.shadowBlur = 18;
+  ctx.fillStyle = "#713bd1";
+
+  ctx.beginPath();
+  ctx.roundRect(-17, -13, 34, 26, 8);
+  ctx.fill();
+
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = "#ff9bb7";
+  ctx.fillRect(-8, -4, 5, 5);
+  ctx.fillRect(4, -4, 5, 5);
+
+  ctx.strokeStyle = "#c4b5fd";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(-17, 0);
+  ctx.lineTo(-25, -9);
+  ctx.moveTo(17, 0);
+  ctx.lineTo(25, -9);
+  ctx.stroke();
+
+  ctx.restore();
 }
-hold('left','ArrowLeft');hold('right','ArrowRight');
-canvas.addEventListener('pointerdown',e=>{
- if(state!=='playing')return;
- const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W;
- player.x=Math.max(28,Math.min(W-28,x));shoot();
+
+function drawBanana(banana) {
+  ctx.save();
+  ctx.translate(banana.x, banana.y);
+  ctx.rotate(Math.sin(frame / 12 + banana.phase) * .25);
+  ctx.font = "28px sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText("🍌", 0, 9);
+  ctx.restore();
+}
+
+function drawBoss() {
+  if (!boss) return;
+
+  ctx.save();
+  ctx.translate(boss.x, boss.y);
+  ctx.shadowColor = "#a3ff70";
+  ctx.shadowBlur = 28;
+
+  ctx.fillStyle = "#365314";
+  ctx.beginPath();
+  ctx.roundRect(-55, -42, 110, 84, 18);
+  ctx.fill();
+
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = "#a3e635";
+
+  ctx.beginPath();
+  ctx.moveTo(-30, -15);
+  ctx.lineTo(-8, -9);
+  ctx.lineTo(-22, -3);
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.moveTo(30, -15);
+  ctx.lineTo(8, -9);
+  ctx.lineTo(22, -3);
+  ctx.fill();
+
+  ctx.fillStyle = "#d1d5db";
+  ctx.fillRect(-19, 13, 38, 8);
+
+  ctx.strokeStyle = "#bef264";
+  ctx.strokeRect(-55, -42, 110, 84);
+  ctx.restore();
+
+  // Boss health bar
+  ctx.fillStyle = "#30344d";
+  ctx.fillRect(W / 2 - 170, 26, 340, 10);
+
+  ctx.fillStyle = "#a3ff70";
+  ctx.fillRect(
+    W / 2 - 170,
+    26,
+    340 * Math.max(0, boss.hp / boss.max),
+    10
+  );
+
+  ctx.fillStyle = "#d9f99d";
+  ctx.font = "bold 12px monospace";
+  ctx.textAlign = "center";
+  ctx.fillText("DOOM OVERLORD // FINAL BOSS", W / 2, 18);
+}
+
+function drawOverlay(title, lines, cta) {
+  ctx.fillStyle = "rgba(3,5,15,.79)";
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.textAlign = "center";
+  ctx.shadowColor = "#ff3158";
+  ctx.shadowBlur = 25;
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "900 38px system-ui";
+  ctx.fillText(title, W / 2, H / 2 - 48);
+
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = "#cbd5e1";
+  ctx.font = "16px system-ui";
+
+  lines.forEach((line, index) => {
+    ctx.fillText(line, W / 2, H / 2 - 10 + index * 26);
+  });
+
+  ctx.fillStyle = "#45eaff";
+  ctx.font = "bold 14px monospace";
+  ctx.fillText(cta, W / 2, H / 2 + 85);
+}
+
+function update() {
+  frame++;
+
+  if (state !== "playing") return;
+
+  if (keys.ArrowLeft || keys.a || keys.A) {
+    player.x -= player.speed;
+  }
+
+  if (keys.ArrowRight || keys.d || keys.D) {
+    player.x += player.speed;
+  }
+
+  player.x = Math.max(28, Math.min(W - 28, player.x));
+
+  if (player.inv > 0) player.inv--;
+
+  shots.forEach(shot => {
+    shot.y += shot.vy;
+  });
+
+  shots = shots.filter(shot => shot.y > -20);
+
+  enemies.forEach(enemy => {
+    enemy.x += enemy.vx + Math.sin(frame / 30 + enemy.phase) * .8;
+    enemy.y += Math.sin(frame / 24 + enemy.phase) * .35;
+
+    if (enemy.x < 30 || enemy.x > W - 30) {
+      enemy.vx *= -1;
+    }
+
+    if (
+      enemy.y > player.y - 55 &&
+      Math.abs(enemy.x - player.x) < 28
+    ) {
+      hit();
+    }
+  });
+
+  // Player shots hit drones
+  for (let i = enemies.length - 1; i >= 0; i--) {
+    const enemy = enemies[i];
+
+    for (let j = shots.length - 1; j >= 0; j--) {
+      const shot = shots[j];
+
+      if (
+        Math.hypot(enemy.x - shot.x, enemy.y - shot.y) <
+        enemy.r + shot.r
+      ) {
+        shots.splice(j, 1);
+        enemy.hp--;
+
+        burst(shot.x, shot.y, "#45eaff", 5);
+
+        if (enemy.hp <= 0) {
+          burst(enemy.x, enemy.y, "#9b72ff", 13);
+          enemies.splice(i, 1);
+          score += 100;
+          beep(500, .05);
+        }
+
+        break;
+      }
+    }
+  }
+
+  // Bonus energy
+  bananas.forEach(banana => {
+    banana.y += banana.vy;
+    banana.x += Math.sin(frame / 22 + banana.phase) * 1.5;
+
+    if (Math.hypot(banana.x - player.x, banana.y - player.y) < 34) {
+      score += 250;
+      banana.y = H + 100;
+      burst(banana.x, banana.y, "#facc15", 16);
+      beep(880, .1);
+    }
+  });
+
+  bananas = bananas.filter(banana => banana.y < H + 40);
+
+  // Wave progression
+  if (enemies.length === 0 && !boss) {
+    if (level === 1) {
+      unlock(1);
+      level = 2;
+      spawnWave();
+    } else if (level === 2) {
+      unlock(2);
+      level = 3;
+      boss = {
+        x: W / 2,
+        y: 110,
+        hp: 22,
+        max: 22,
+        vx: 2.2,
+        shot: 0
+      };
+    }
+  }
+
+  // Boss behaviour
+  if (boss) {
+    boss.x += boss.vx;
+
+    if (boss.x < 90 || boss.x > W - 90) {
+      boss.vx *= -1;
+    }
+
+    boss.y = 110 + Math.sin(frame / 45) * 22;
+    boss.shot++;
+
+    if (boss.shot > 72) {
+      boss.shot = 0;
+
+      particles.push({
+        x: boss.x,
+        y: boss.y + 40,
+        vx: (player.x - boss.x) * .012,
+        vy: 3.8,
+        life: 150,
+        color: "#a3e635",
+        enemyShot: true
+      });
+    }
+
+    for (let j = shots.length - 1; j >= 0; j--) {
+      const shot = shots[j];
+
+      if (Math.hypot(shot.x - boss.x, shot.y - boss.y) < 54) {
+        shots.splice(j, 1);
+        boss.hp--;
+        score += 25;
+
+        burst(shot.x, shot.y, "#bef264", 4);
+        beep(240, .035);
+
+        if (boss.hp <= 0) {
+          burst(boss.x, boss.y, "#a3e635", 55);
+          boss = null;
+          state = "won";
+          score += 1000;
+          unlock(3);
+          beep(880, .3, "triangle");
+        }
+      }
+    }
+  }
+
+  // Particles and boss projectiles
+  particles.forEach(particle => {
+    if (particle.enemyShot) {
+      particle.x += particle.vx;
+      particle.y += particle.vy;
+
+      if (
+        Math.hypot(
+          particle.x - player.x,
+          particle.y - player.y
+        ) < 17
+      ) {
+        particle.life = 0;
+        hit();
+      }
+    } else {
+      particle.x += particle.vx;
+      particle.y += particle.vy;
+      particle.vx *= .97;
+      particle.vy *= .97;
+    }
+
+    particle.life--;
+  });
+
+  particles = particles.filter(particle => particle.life > 0);
+
+  updateHUD();
+}
+
+function render() {
+  drawBackground();
+
+  bananas.forEach(drawBanana);
+  enemies.forEach(drawDrone);
+  drawBoss();
+
+  // Web shots
+  shots.forEach(shot => {
+    ctx.save();
+    ctx.shadowColor = "#45eaff";
+    ctx.shadowBlur = 18;
+    ctx.strokeStyle = "#a5f3fc";
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(shot.x, shot.y + 12);
+    ctx.lineTo(shot.x, shot.y - 10);
+    ctx.stroke();
+    ctx.restore();
+  });
+
+  // Explosions and projectiles
+  particles.forEach(particle => {
+    ctx.globalAlpha = Math.max(0, particle.life / 30);
+    ctx.fillStyle = particle.color;
+    ctx.beginPath();
+    ctx.arc(
+      particle.x,
+      particle.y,
+      particle.enemyShot ? 5 : 3,
+      0,
+      Math.PI * 2
+    );
+    ctx.fill();
+    ctx.globalAlpha = 1;
+  });
+
+  drawHero();
+
+  if (state === "ready") {
+    drawOverlay(
+      "SPIDER-VERSE INVASION",
+      ["The city is under attack.", "Destroy drones. Collect energy. Defeat Doom."],
+      "PRESS START MISSION TO PLAY"
+    );
+  }
+
+  if (state === "paused") {
+    drawOverlay(
+      "GAME PAUSED",
+      ["Take a breath, hero.", "Your mission is waiting."],
+      "PRESS P OR PAUSE TO RESUME"
+    );
+  }
+
+  if (state === "over") {
+    drawOverlay(
+      "MISSION FAILED",
+      [`Final score: ${score}`, "The city needs another attempt."],
+      "PRESS START MISSION TO TRY AGAIN"
+    );
+  }
+
+  if (state === "won") {
+    drawOverlay(
+      "CITY SAVED!",
+      [`Final score: ${score}`, "All three developer files have been unlocked."],
+      "YOU ARE THE HERO OF EARTH-ANSHU"
+    );
+  }
+}
+
+function loop() {
+  update();
+  render();
+  requestAnimationFrame(loop);
+}
+
+// Main buttons
+$("start").addEventListener("click", startGame);
+
+$("pause").addEventListener("click", () => {
+  if (state === "playing") {
+    state = "paused";
+  } else if (state === "paused") {
+    state = "playing";
+  }
 });
-hud();loop();
+
+$("shoot").addEventListener("click", shoot);
+
+$("sound").addEventListener("click", () => {
+  soundOn = !soundOn;
+  $("sound").textContent = soundOn ? "🔊 SOUND ON" : "🔇 SOUND OFF";
+});
+
+// Keyboard controls
+document.addEventListener("keydown", event => {
+  keys[event.key] = true;
+
+  if (event.code === "Space") {
+    event.preventDefault();
+    shoot();
+  }
+
+  if (event.key.toLowerCase() === "p") {
+    if (state === "playing") {
+      state = "paused";
+    } else if (state === "paused") {
+      state = "playing";
+    }
+  }
+});
+
+document.addEventListener("keyup", event => {
+  keys[event.key] = false;
+});
+
+// Hold-to-move mobile controls
+function holdButton(id, key) {
+  const button = $(id);
+
+  button.addEventListener("pointerdown", event => {
+    event.preventDefault();
+    keys[key] = true;
+  });
+
+  ["pointerup", "pointerleave", "pointercancel"].forEach(type => {
+    button.addEventListener(type, () => {
+      keys[key] = false;
+    });
+  });
+}
+
+holdButton("left", "ArrowLeft");
+holdButton("right", "ArrowRight");
+
+// Tap the game area to move and shoot
+canvas.addEventListener("pointerdown", event => {
+  if (state !== "playing") return;
+
+  const rect = canvas.getBoundingClientRect();
+  const x = (event.clientX - rect.left) / rect.width * W;
+
+  player.x = Math.max(28, Math.min(W - 28, x));
+  shoot();
+});
+
+updateHUD();
+loop();
+
 })();
 </script>
 </body>
