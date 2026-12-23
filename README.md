@@ -1,65 +1,113 @@
+&#x20;\<div align="center">
 
-<div align="center">
+\<img src="[https://capsule-render.vercel.app/api?type=waving&color=0:050816,50:123B70,100:00D9FF&height=220&section=header&text=ANSHU%20CHOWDHURY&fontSize=42&fontColor=ffffff&fontAlignY=38&desc=Building%20Ideas%20Into%20Reality&descAlignY=58&animation=fadeIn](https://capsule-render.vercel.app/api?type=waving\&color=0:050816,50:123B70,100:00D9FF\&height=220\&section=header\&text=ANSHU%20CHOWDHURY\&fontSize=42\&fontColor=ffffff\&fontAlignY=38\&desc=Building%20Ideas%20Into%20Reality\&descAlignY=58\&animation=fadeIn)" width="100%"/>
 
-# Hey, I'm Anshu Chowdhury 👋
+\<img src="[https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3000&pause=1000&color=00D9FF&center=true&vCenter=true&width=650&lines=Computer+Science+Engineering+Student;Full+Stack+Android+Developer;AI+%26+Cloud+Enthusiast;Cybersecurity+Explorer;Hackathon+Enthusiast+%7C+Problem+Solver](https://readme-typing-svg.demolab.com?font=Fira+Code\&weight=600\&size=22\&duration=3000\&pause=1000\&color=00D9FF\&center=true\&vCenter=true\&width=650\&lines=Computer+Science+Engineering+Student;Full+Stack+Android+Developer;AI+%26+Cloud+Enthusiast;Cybersecurity+Explorer;Hackathon+Enthusiast+%7C+Problem+Solver)" />
 
-### CSE Undergraduate | AI & Cloud Enthusiast | Software Developer
+\<br/>
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=00D9FF&center=true&vCenter=true&width=650&lines=Building+Ideas+Into+Real+Projects;Exploring+AI%2C+Cloud+%26+Cybersecurity;Android+%7C+Web+%7C+Backend+Development;Learning+Every+Day.+Building+Every+Day." alt="Typing SVG" />
+\<a href="[https://github.com/anshu-2007](https://github.com/anshu-2007)">
+\<img src="[https://komarev.com/ghpvc/?username=anshu-2007&label=PROFILE+VIEWS&color=00D9FF&style=for-the-badge](https://komarev.com/ghpvc/?username=anshu-2007\&label=PROFILE+VIEWS\&color=00D9FF\&style=for-the-badge)"/>
+\</a>
+\<a href="[https://github.com/anshu-2007?tab=followers](https://github.com/anshu-2007?tab=followers)">
+\<img src="[https://img.shields.io/github/followers/anshu-2007?style=for-the-badge&color=blue&label=FOLLOWERS](https://img.shields.io/github/followers/anshu-2007?style=for-the-badge\&color=blue\&label=FOLLOWERS)"/>
+\</a>
+\<a href="[https://github.com/anshu-2007?tab=repositories](https://github.com/anshu-2007?tab=repositories)">
+\<img src="[https://img.shields.io/badge/Public%20Repos-Explore-00D9FF?style=for-the-badge](https://img.shields.io/badge/Public%20Repos-Explore-00D9FF?style=for-the-badge)"/>
+\</a>
 
-<img src="https://komarev.com/ghpvc/?username=anshu-2007&label=Profile%20Views&color=0e75b6&style=for-the-badge" alt="Profile views" />
-
-</div>
-
----
-
-## 🚀 About Me
-
-- 🎓 B.E. Computer Science & Engineering student at Chandigarh University.
-- 💻 Interested in Software Development, AI, Cybersecurity and Cloud Computing.
-- 🛠️ I enjoy building practical projects and learning by experimenting.
-- ☁️ Exploring Google Cloud, AWS and modern cloud technologies.
-- 🏆 Hackathon participant and technology community contributor.
-- 🎯 Working towards becoming a skilled software engineer.
-
-> "Build things that solve problems. Keep learning, keep improving."
+\</div>
 
 ---
 
-## 🧰 Tech Stack
+## 👨‍💻 About Me
 
-### Languages
-<p>
-<img src="https://skillicons.dev/icons?i=c,cpp,python,java,js" />
-</p>
+Hey there! I'm **Anshu Chowdhury**, a Computer Science and Engineering student at Chandigarh University, passionate about building technology that solves real-world problems.
+
+- 🎓 Pursuing B.E. in Computer Science & Engineering.
+- 💻 Interested in Software Development, AI, Cloud Computing and Cybersecurity.
+- 🚀 Building Android applications and AI-powered solutions.
+- ☁️ Exploring Google Cloud and modern cloud technologies.
+- 🏆 Participating in hackathons, technical events and developer communities.
+- 🌱 Constantly learning, building and experimenting with new technologies.
+- 🎯 Goal: Become a skilled software engineer and technology innovator.
+
+---
+
+## ⚡ Tech Stack & Tools
+
+\<div align="center">
+
+### Programming Languages
+
+\<img src="[https://skillicons.dev/icons?i=c,cpp,python,java,js,kotlin](https://skillicons.dev/icons?i=c,cpp,python,java,js,kotlin)" />
 
 ### Web & App Development
-<p>
-<img src="https://skillicons.dev/icons?i=html,css,react,nodejs,express,androidstudio,kotlin" />
-</p>
+
+\<img src="[https://skillicons.dev/icons?i=html,css,react,nodejs,express,androidstudio](https://skillicons.dev/icons?i=html,css,react,nodejs,express,androidstudio)" />
 
 ### Database & Cloud
-<p>
-<img src="https://skillicons.dev/icons?i=mysql,mongodb,firebase,gcp,aws" />
-</p>
 
-### Tools & Platforms
-<p>
-<img src="https://skillicons.dev/icons?i=git,github,vscode,postman,figma,linux" />
-</p>
+\<img src="[https://skillicons.dev/icons?i=mongodb,mysql,firebase,gcp,aws](https://skillicons.dev/icons?i=mongodb,mysql,firebase,gcp,aws)" />
+
+### Development Tools
+
+\<img src="[https://skillicons.dev/icons?i=git,github,vscode,idea,postman,figma](https://skillicons.dev/icons?i=git,github,vscode,idea,postman,figma)" />
+
+\</div>
 
 ---
 
-## 💻 Featured Projects
+## 🚀 Featured Projects
 
-### 🔹 ConnectX
-A full-stack Android real-time chat application built with Kotlin, Jetpack Compose, Node.js, Express, MongoDB and Socket.IO.
+\<table> \<tr> \<td width="50%">
 
-### 🔹 PromptShield AI
-An AI security project exploring sensitive-data protection, prompt inspection and safer interactions with AI tools.
+### 💬 ConnectX
 
-### 🔹 AI Study Buddy
-An AI-powered learning assistant project designed to support students with their studies.
+**Real-Time Android Chat Application**
+
+A full-stack Android messaging application with authentication, conversations and real-time communication.
+
+**Tech:** Kotlin, Jetpack Compose, Node.js, Express, MongoDB, Socket.IO.
+
+\<a href="[https://github.com/anshu-2007/ConnectX](https://github.com/anshu-2007/ConnectX)"> \<img src="[https://img.shields.io/badge/VIEW_PROJECT-00D9FF?style=for-the-badge&logo=github&logoColor=black](https://img.shields.io/badge/VIEW_PROJECT-00D9FF?style=for-the-badge\&logo=github\&logoColor=black)"/> \</a>
+
+\</td> \<td width="50%">
+
+### 🛡️ PromptShield AI
+
+**AI Security & Privacy Protection**
+
+An AI security concept focused on detecting prompt injection risks and protecting sensitive information when interacting with AI platforms.
+
+**Tech:** React, Node.js, Python, AI APIs, MongoDB.
+
+\<a href="[https://github.com/anshu-2007](https://github.com/anshu-2007)"> \<img src="[https://img.shields.io/badge/VIEW_PROJECT-7B61FF?style=for-the-badge&logo=github&logoColor=white](https://img.shields.io/badge/VIEW_PROJECT-7B61FF?style=for-the-badge\&logo=github\&logoColor=white)"/> \</a>
+
+\</td> \</tr> \<tr> \<td width="50%">
+
+### 🚢 Dock Management System
+
+**Smart Management Solution**
+
+A project focused on improving dock-related management and operational workflows.
+
+\<a href="[https://github.com/anshu-2007](https://github.com/anshu-2007)">
+\<img src="[https://img.shields.io/badge/EXPLORE-00D9FF?style=for-the-badge&logo=github&logoColor=black](https://img.shields.io/badge/EXPLORE-00D9FF?style=for-the-badge\&logo=github\&logoColor=black)"/>
+\</a>
+
+\</td>
+\<td width="50%">
+
+### 🤖 AI Study Buddy
+
+**AI-Powered Learning Assistant**
+
+An academic project exploring AI-powered assistance for students and learning workflows.
+
+\<a href="[https://github.com/anshu-2007/AI-Study-Buddy](https://github.com/anshu-2007/AI-Study-Buddy)"> \<img src="[https://img.shields.io/badge/VIEW_PROJECT-7B61FF?style=for-the-badge&logo=github&logoColor=white](https://img.shields.io/badge/VIEW_PROJECT-7B61FF?style=for-the-badge\&logo=github\&logoColor=white)"/> \</a>
+
+\</td> \</tr> \</table>
 
 ---
 
@@ -68,69 +116,70 @@ An AI-powered learning assistant project designed to support students with their
 - 🥇 AI NEXUS — 1st Runner-Up.
 - 🔟 IIT Delhi CLAW & SHIELD — Top 10.
 - ☁️ Google Cloud Study Jams — Top 100 at Chandigarh University.
-- 🎖️ Earned 100 Google Arcade badges.
-- 🚀 Participated in hackathons and developer community initiatives.
+- 🎮 Earned 100 Google Cloud Arcade badges.
+- 🚀 IIT Kharagpur Architect RAG & Agentic AI Hackathon — Round 1 shortlisted (31/455).
+- 👨‍💻 Google Student Ambassador — Final-round candidate.
 
 ---
 
-## 📊 GitHub Contribution Activity
+## 📊 GitHub Analytics
 
-<div align="center">
+\<div align="center">
 
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=anshu-2007&theme=tokyo-night&hide_border=true&area=true" width="100%" alt="Contribution activity graph" />
+\<img width="49%" src="[https://github-readme-stats.vercel.app/api?username=anshu-2007&show_icons=true&theme=tokyonight&hide_border=true&rank_icon=github](https://github-readme-stats.vercel.app/api?username=anshu-2007\&show_icons=true\&theme=tokyonight\&hide_border=true\&rank_icon=github)" />
 
-</div>
+\<img width="49%" src="[https://github-readme-stats.vercel.app/api/top-langs/?username=anshu-2007&layout=compact&theme=tokyonight&hide_border=true](https://github-readme-stats.vercel.app/api/top-langs/?username=anshu-2007\&layout=compact\&theme=tokyonight\&hide_border=true)" />
 
----
+\<br/>\<br/>
 
-## 🐍 Contribution Snake
+\<img width="70%" src="[https://streak-stats.demolab.com?user=anshu-2007&theme=tokyonight&hide_border=true](https://streak-stats.demolab.com?user=anshu-2007\&theme=tokyonight\&hide_border=true)" />
 
-<div align="center">
-
-<img src="https://raw.githubusercontent.com/anshu-2007/anshu-2007/output/github-contribution-grid-snake-dark.svg" alt="GitHub contribution snake animation" />
-
-</div>
+\</div>
 
 ---
 
-## 📈 GitHub Statistics
+## 📈 Contribution Activity
 
-<div align="center">
+\<div align="center">
 
-<img height="180em" src="https://github-readme-stats.vercel.app/api?username=anshu-2007&show_icons=true&theme=tokyonight&hide_border=true&rank_icon=github" />
+\<img src="[https://github-readme-activity-graph.vercel.app/graph?username=anshu-2007&theme=tokyo-night&hide_border=true&area=true](https://github-readme-activity-graph.vercel.app/graph?username=anshu-2007\&theme=tokyo-night\&hide_border=true\&area=true)" width="100%"/>
 
-<img height="180em" src="https://github-readme-stats.vercel.app/api/top-langs/?username=anshu-2007&layout=compact&theme=tokyonight&hide_border=true" />
+\</div>
 
-<br/>
+---
 
-<img src="https://streak-stats.demolab.com?user=anshu-2007&theme=tokyonight&hide_border=true" alt="GitHub streak" />
+## 🐍 Watch My Contributions Get Eaten!
 
-</div>
+\<div align="center">
+
+\<picture>
+&#x20; \<source media="(prefers-color-scheme: dark)" srcset="[https://raw.githubusercontent.com/anshu-2007/anshu-2007/output/github-snake-dark.svg](https://raw.githubusercontent.com/anshu-2007/anshu-2007/output/github-snake-dark.svg)">
+&#x20; \<source media="(prefers-color-scheme: light)" srcset="[https://raw.githubusercontent.com/anshu-2007/anshu-2007/output/github-snake.svg](https://raw.githubusercontent.com/anshu-2007/anshu-2007/output/github-snake.svg)">
+&#x20; \<img alt="GitHub Contribution Snake Animation" src="[https://raw.githubusercontent.com/anshu-2007/anshu-2007/output/github-snake.svg](https://raw.githubusercontent.com/anshu-2007/anshu-2007/output/github-snake.svg)" width="100%">
+\</picture>
+
+\</div>
 
 ---
 
 ## 🤝 Connect With Me
 
-<div align="center">
+\<div align="center">
 
-<a href="https://github.com/anshu-2007">
-<img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" />
-</a>
-<a href="https://www.linkedin.com/in/YOUR-LINKEDIN-URL/">
-<img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" />
-</a>
-<a href="mailto:anshuchowdhury147@gmail.com">
-<img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" />
-</a>
+\<a href="[https://github.com/anshu-2007](https://github.com/anshu-2007)"> \<img src="[https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white](https://img.shields.io/badge/GitHub-181717?style=for-the-badge\&logo=github\&logoColor=white)"/> \</a> \<a href="[https://www.linkedin.com/](https://www.linkedin.com/)"> \<img src="[https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge\&logo=linkedin\&logoColor=white)"/> \</a> \<a href="mailto\:anshuchowdhury147\@gmail.com"> \<img src="[https://img.shields.io/badge/Gmail-EA4335?style=for-the-badge&logo=gmail&logoColor=white](https://img.shields.io/badge/Gmail-EA4335?style=for-the-badge\&logo=gmail\&logoColor=white)"/> \</a>
 
-</div>
+\<br/>\<br/>
+
+**💬 Open to collaborations, innovative projects and hackathons!**
+
+\</div>
 
 ---
 
-<div align="center">
+\<div align="center">
 
-### ⭐ Learning daily. Building consistently. Growing continuously.
+### ✨ "Code. Create. Innovate. Repeat."
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:00D9FF,100:6A5ACD&height=100&section=footer" width="100%" />
+\<img src="[https://capsule-render.vercel.app/api?type=waving&color=0:00D9FF,50:123B70,100:050816&height=120&section=footer](https://capsule-render.vercel.app/api?type=waving\&color=0:00D9FF,50:123B70,100:050816\&height=120\&section=footer)"/>
 
-</div>
+\</div>
